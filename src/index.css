@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gabo-gold: #c9a94e;
+  --color-gabo-gold-light: #e8d48b;
+  --color-gabo-cream: #f5f0e1;
+  --color-gabo-brown: #3a2a1a;
+  --color-gabo-brown-light: #5c4a3a;
+  --color-gabo-green: #2d4a3e;
+  --color-gabo-green-dark: #1a2e25;
+  --color-gabo-red: #8b2500;
+  --color-gabo-sepia: #704214;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow: hidden;
+}
+
+body {
+  overflow: hidden;
+  background: #0a0a0a;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Text shadows for readability */
+.text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.text-shadow-sm {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Parallax layer depth */
+.parallax-bg {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Fade mask for images */
+.fade-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+/* Decorative quote marks */
+.quote-mark::before {
+  content: '"';
+  font-size: 6rem;
+  line-height: 0;
+  position: absolute;
+  top: 2rem;
+  left: -0.5rem;
+  opacity: 0.15;
+  font-family: Georgia, serif;
+}
+
+/* Animated gradient border */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(201, 169, 78, 0.3); }
+  50% { border-color: rgba(201, 169, 78, 0.7); }
+}
+
+.border-glow {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Butterfly float */
+@keyframes butterflyFloat {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(15px, -20px) rotate(5deg); }
+  50% { transform: translate(0px, -10px) rotate(-3deg); }
+  75% { transform: translate(-15px, -25px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.butterfly-float {
+  animation: butterflyFloat 8s ease-in-out infinite;
+}
+
+/* Page transition */
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInFromLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Typewriter cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: var(--color-gabo-gold);
+}
+
+/* Grain texture overlay */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Vignette effect */
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+/* Navigation dots */
+.nav-dot {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-dot.active {
+  background: var(--color-gabo-gold);
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(201, 169, 78, 0.5);
+}
+
+/* 3D card effect */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card-3d-inner {
+  transform: translateZ(30px);
+  transition: transform 0.3s ease;
+}
+
+/* Smooth section transitions */
+.section-container {
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--color-gabo-gold), var(--color-gabo-gold-light));
+  transition: width 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Decorative separator */
+.separator-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.separator-ornament::before,
+.separator-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gabo-gold), transparent);
+}
