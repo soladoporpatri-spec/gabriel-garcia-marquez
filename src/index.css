@@ -137,6 +137,32 @@ body {
   z-index: 1;
 }
 
+/* Animated RGB text for final slide */
+@keyframes rgbShift {
+  0% {
+    color: #ff4d4d;
+    text-shadow: 0 0 12px #ff4d4d, 0 0 30px rgba(255,77,77,0.25);
+  }
+  33% {
+    color: #3bff9a;
+    text-shadow: 0 0 12px #3bff9a, 0 0 30px rgba(59,255,154,0.25);
+  }
+  66% {
+    color: #4da6ff;
+    text-shadow: 0 0 12px #4da6ff, 0 0 30px rgba(77,166,255,0.25);
+  }
+  100% {
+    color: #ff4d4d;
+    text-shadow: 0 0 12px #ff4d4d, 0 0 30px rgba(255,77,77,0.25);
+  }
+}
+
+.rgb-animate {
+  animation: rgbShift 4s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: currentColor;
+}
+
 /* Navigation dots */
 .nav-dot {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -183,4 +209,68 @@ body {
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-gabo-gold), transparent);
+}
+
+/* Responsive improvements */
+.parallax-bg,
+.slide-bg,
+.fade-mask {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Use scroll attachment on smaller screens to avoid performance/flicker issues */
+@media (max-width: 1024px) {
+  html, body {
+    overflow: auto;
+  }
+
+  .parallax-bg,
+  .fade-mask,
+  .vignette {
+    background-attachment: scroll !important;
+  }
+
+  .section-container {
+    min-height: 100vh;
+  }
+
+  .max-w-4xl,
+  .max-w-3xl,
+  .max-w-2xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .text-5xl { font-size: 2.25rem; }
+  .text-4xl { font-size: 1.75rem; }
+
+  .separator-ornament { gap: 0.5rem; }
+
+  .nav-dot { min-width: 12px; min-height: 12px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+
+  .text-5xl { font-size: 1.75rem; }
+  .text-4xl { font-size: 1.5rem; }
+  .text-2xl { font-size: 1rem; }
+
+  .max-w-4xl,
+  .max-w-3xl,
+  .max-w-2xl {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .separator-ornament::before,
+  .separator-ornament::after {
+    height: 0.5px;
+  }
+
+  .grain-overlay::after { opacity: 0.02; }
+
+  .vignette::before { background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%); }
 }

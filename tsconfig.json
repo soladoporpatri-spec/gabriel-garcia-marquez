@@ -21,6 +21,9 @@
       "@/*": ["src/*"]
     },
 
+    // Temporarily silence baseUrl deprecation warning until upgrade to TS7
+    "ignoreDeprecations": "6.0",
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,

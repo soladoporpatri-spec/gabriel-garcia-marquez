@@ -46,59 +46,80 @@ export default function Slide({ slide, isActive, direction, slideNumber, totalSl
     },
   };
 
-  const renderHeroLayout = () => (
-    <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 text-center">
-      <motion.div variants={contentVariants} initial="hidden" animate={isActive ? 'visible' : 'hidden'} className="max-w-4xl">
-        <motion.p
-          variants={itemVariants}
-          className="mb-3 text-sm font-medium tracking-[0.3em] uppercase"
-          style={{ color: slide.accentColor }}
-        >
-          {slide.section}
-        </motion.p>
-        <motion.h1
-          variants={itemVariants}
-          className="text-shadow mb-6 text-5xl font-bold leading-tight text-white sm:text-7xl lg:text-8xl"
-          style={{ fontFamily: "'Georgia', serif" }}
-        >
-          {slide.title}
-        </motion.h1>
-        {slide.subtitle && (
+  const renderHeroLayout = () => {
+    // Special thank-you slide: centered glass square with single word
+    if (slide.id === 'encerramento') {
+      return (
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 text-center">
+          <motion.div variants={contentVariants} initial="hidden" animate={isActive ? 'visible' : 'hidden'}>
+            <motion.h1
+              variants={itemVariants}
+              className="rgb-animate text-6xl sm:text-8xl font-extrabold"
+              style={{ letterSpacing: '0.06em' }}
+            >
+              {slide.title}
+            </motion.h1>
+          </motion.div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 text-center">
+        <motion.div variants={contentVariants} initial="hidden" animate={isActive ? 'visible' : 'hidden'} className="max-w-4xl">
           <motion.p
             variants={itemVariants}
-            className="text-shadow-sm mb-8 text-2xl font-light tracking-wider text-white/70 sm:text-3xl"
+            className="mb-3 text-sm font-medium tracking-[0.3em] uppercase"
+            style={{ color: slide.accentColor }}
           >
-            {slide.subtitle}
+            {slide.section}
           </motion.p>
-        )}
-        <motion.div
-          variants={itemVariants}
-          className="separator-ornament mx-auto mb-8 max-w-xs"
-        >
-          <span style={{ color: slide.accentColor }}>&#10044;</span>
-        </motion.div>
-        {slide.content.map((text, i) => (
-          <motion.p
-            key={i}
+          <motion.h1
             variants={itemVariants}
-            className={`text-shadow-sm mx-auto max-w-2xl leading-relaxed text-white/80 ${
-              i === slide.content.length - 1 && slide.id === 'capa'
-                ? 'mt-4 text-base italic tracking-wide text-white/50'
-                : 'text-lg sm:text-xl'
-            }`}
+            className="text-shadow mb-6 text-5xl font-bold leading-tight text-white sm:text-7xl lg:text-8xl"
+            style={{ fontFamily: "'Georgia', serif" }}
           >
-            {text}
-          </motion.p>
-        ))}
-        <motion.div variants={itemVariants} className="mt-12 flex items-center justify-center gap-2 text-white/40">
-          <svg className="h-5 w-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-          <span className="text-xs tracking-widest uppercase">Role para explorar</span>
+            {slide.title}
+          </motion.h1>
+          {slide.subtitle && (
+            <motion.p
+              variants={itemVariants}
+              className="text-shadow-sm mb-8 text-2xl font-light tracking-wider text-white/70 sm:text-3xl"
+            >
+              {slide.subtitle}
+            </motion.p>
+          )}
+          <motion.div
+            variants={itemVariants}
+            className="separator-ornament mx-auto mb-8 max-w-xs"
+          >
+            <span style={{ color: slide.accentColor }}>&#10044;</span>
+          </motion.div>
+          {slide.content.map((text, i) => (
+            <motion.p
+              key={i}
+              variants={itemVariants}
+              className={`text-shadow-sm mx-auto max-w-2xl leading-relaxed text-white/80 ${
+                i === slide.content.length - 1 && slide.id === 'capa'
+                  ? 'mt-4 text-base italic tracking-wide text-white/50'
+                  : 'text-lg sm:text-xl'
+              }`}
+            >
+              {text}
+            </motion.p>
+          ))}
+          {slide.id !== 'capa' && (
+            <motion.div variants={itemVariants} className="mt-12 flex items-center justify-center gap-2 text-white/40">
+              <svg className="h-5 w-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+              <span className="text-xs tracking-widest uppercase">Role para explorar</span>
+            </motion.div>
+          )}
         </motion.div>
-      </motion.div>
-    </div>
-  );
+      </div>
+    );
+  };
 
   const renderLeftLayout = () => (
     <div className="relative z-10 flex h-full items-center px-6 sm:px-12 lg:px-20">
@@ -293,10 +314,10 @@ export default function Slide({ slide, isActive, direction, slideNumber, totalSl
       </motion.div>
 
       {/* Gradient Overlay */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${slide.overlayColor}`} />
+      <div className={`absolute inset-0 bg-linear-to-br ${slide.overlayColor}`} />
 
       {/* Decorative corner accents */}
-      <div className="pointer-events-none absolute inset-0 z-[2]">
+      <div className="pointer-events-none absolute inset-0 z-2">
         <div
           className="absolute left-6 top-6 h-16 w-16 border-l-2 border-t-2 opacity-20 sm:left-10 sm:top-10"
           style={{ borderColor: slide.accentColor }}
